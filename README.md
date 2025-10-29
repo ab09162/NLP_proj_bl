@@ -3,7 +3,7 @@
 This repository contains the baseline implementation for the course project
 "Continual Named Entity Recognition: Class-Incremental Learning to Detect Emerging Entity Types".
 
-**Author:** Hamza
+**Author:** Javaria Rizwan, Ameer Hamza Baloch, Maha Asim
 **Project:** Continual NER (baseline)
 **Files included:** training scripts, dataset downloaders, evaluation, and ACL-format report (.tex).
 
