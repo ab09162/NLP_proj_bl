@@ -1,0 +1,59 @@
+\
+% Baseline report in ACL-like style (simplified for course submission)
+\documentclass[11pt]{article}
+\usepackage{acl2012} % if not available, use acl package; instructor typically accepts PDF
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{hyperref}
+\title{Baseline Implementation: Continual Named Entity Recognition \\ (Class-Incremental) }
+\author{Hamza \\ NLP Course Project}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We implement a baseline model for class-incremental NER using a pretrained transformer (DistilBERT) fine-tuned for token classification. This baseline includes an offline (oracle) training script and a naive incremental fine-tuning script to study catastrophic forgetting. The code, dataset scripts, and evaluation utilities are provided to reproduce the reported pipeline.
+\end{abstract}
+
+\section{Introduction}
+This project investigates continual learning for Named Entity Recognition (NER), where a model must learn new entity types over time while preserving performance on previously learned types. For the baseline, we implement a simple but functional transformer-based fine-tuning approach to provide a meaningful starting point for continual experiments.
+
+\section{Problem Definition}
+Given text sequences and an initial set of entity classes, the model must label entity spans with their types. New entity types arrive sequentially; the baseline studies performance when the model is updated incrementally on new types without explicit continual-learning mechanisms.
+
+\section{Baseline Approach}
+We fine-tune a pretrained DistilBERT model with a token-classification head, following widely used approaches in NER literature (Devlin et al., 2019). Two modes are implemented: (1) \\textbf{Oracle/offline} training on all classes jointly; (2) \\textbf{Naive incremental} sequential fine-tuning (baseline demonstrating forgetting). The choice is justified because pretrained transformers are standard competitive baselines for sequence labeling and are simple to adapt for incremental experiments.
+
+
+\section{Data Description}
+We use publicly available NER datasets: CoNLL-2003 (newswire) and WNUT-17 (emerging entities in social media) to simulate class-incremental streams. Dataset download scripts (using HuggingFace datasets) are included in `scripts/download_datasets.py`.
+Preprocessing: token-level labels are aligned with subword tokenization via the common word-id alignment strategy used in HuggingFace examples.
+
+\section{Implementation Details}
+The code is structured as follows:
+\begin{itemize}
+  \item \texttt{src/train\_baseline.py}: main training script (oracle and incremental modes) using HuggingFace Trainer.
+  \item \texttt{src/evaluate.py}: evaluation utilities (seqeval-based metrics).
+  \item \texttt{scripts/download\_datasets.py}: dataset downloader/preprocessor.
+  \item \texttt{scripts/run\_baseline.sh}: convenience runner script.
+  \item \texttt{examples/config.yaml}: default hyperparameters.
+\end{itemize}
+
+Hyperparameters (defaults): DistilBERT base, 3 epochs, batch size 16, max sequence length 128. The training uses Trainer with evaluation per epoch to produce validation metrics.
+
+\section{Evaluation}
+Evaluation is entity-level Precision/Recall/F1 using the \texttt{seqeval} library. The repository provides evaluation hooks in the Trainer to log metrics during training. For class-incremental experiments, compute and report per-task F1 before and after learning subsequent tasks to quantify forgetting.
+
+\section{Analysis and Insights}
+This baseline is expected to show the classic catastrophic forgetting behavior when naive incremental fine-tuning is applied: strong performance on recently trained tasks and degradation on earlier tasks. The implemented pipeline will allow running ablations later (e.g., exemplar replay, distillation, adapters).
+
+\section{Future Work}
+Planned improvements include implementing: knowledge-distillation based continual learning, exemplar replay buffers, adapter-based parameter isolation, and span/prototype memory methods, as outlined in the full project proposal.
+
+\section*{Acknowledgements}
+Baseline instructions from course assignment were followed; see included `Baseline_Model_Implementation.pdf` provided with the assignment. \\
+\textbf{Reference:} Baseline model assignment instructions. \\
+\end{document}

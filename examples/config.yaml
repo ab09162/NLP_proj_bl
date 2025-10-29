@@ -1,0 +1,6 @@
+model_name_or_path: distilbert-base-uncased
+dataset: conll2003
+mode: oracle
+epochs: 3
+batch_size: 16
+task_splits: 2
