@@ -55,6 +55,3 @@ make
 # opens baseline_report_Hamza_Continual_NER.pdf
 ```
 
-## Notes
-- This repository supplies a clean, well-documented baseline intended for the teacher's grading. 
-- If you want, I can also run a small smoke test locally and include sample evaluation outputs in the report — tell me if you want that next.
